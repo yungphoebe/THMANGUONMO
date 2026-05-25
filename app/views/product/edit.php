@@ -1,114 +1,159 @@
 <?php include 'app/views/shares/header.php'; ?>
 
-<h1>Sửa sản phẩm</h1>
+<?php
+function h($value)
+{
+    return htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8');
+}
+?>
 
-<form
-    method="POST"
-    action="/project2/Product/update"
-    enctype="multipart/form-data"
->
+<div class="container mt-5">
 
-    <input
-        type="hidden"
-        name="id"
-        value="<?php echo $product->id; ?>"
+    <h1 class="mb-4 fw-bold">
+        Sửa sản phẩm
+    </h1>
+
+    <form
+        method="POST"
+        action="/project2/Product/update"
+        enctype="multipart/form-data"
     >
 
-    <input
-        type="hidden"
-        name="existing_image"
-        value="<?php echo htmlspecialchars($product->image); ?>"
-    >
-
-    <div class="mb-3">
-
-        <label>Tên sản phẩm</label>
+        <input
+            type="hidden"
+            name="id"
+            value="<?php echo h($product->id); ?>"
+        >
 
         <input
-            type="text"
-            name="name"
-            class="form-control"
-            value="<?php echo htmlspecialchars($product->name); ?>"
-        >
-    </div>
-
-    <div class="mb-3">
-
-        <label>Mô tả</label>
-
-        <textarea
-            name="description"
-            class="form-control"
-        ><?php echo htmlspecialchars($product->description); ?></textarea>
-    </div>
-
-    <div class="mb-3">
-
-        <label>Giá</label>
-
-        <input
-            type="number"
-            name="price"
-            class="form-control"
-            value="<?php echo $product->price; ?>"
-        >
-    </div>
-
-    <div class="mb-3">
-
-        <label>Danh mục</label>
-
-        <select
-            name="category_id"
-            class="form-control"
+            type="hidden"
+            name="existing_image"
+            value="<?php echo h($product->image); ?>"
         >
 
-            <?php foreach ($categories as $category): ?>
+        <div class="mb-3">
 
-                <option
-                    value="<?php echo $category->id; ?>"
-                    <?php echo ($category->id == $product->category_id) ? 'selected' : ''; ?>
-                >
+            <label class="form-label">
+                Tên sản phẩm
+            </label>
 
-                    <?php echo htmlspecialchars($category->name); ?>
+            <input
+                type="text"
+                name="name"
+                class="form-control"
+                value="<?php echo h($product->name); ?>"
+            >
 
-                </option>
+        </div>
 
-            <?php endforeach; ?>
+        <div class="mb-3">
 
-        </select>
+            <label class="form-label">
+                Mô tả
+            </label>
 
-    </div>
+            <textarea
+                name="description"
+                class="form-control"
+                rows="4"
+            ><?php echo h($product->description); ?></textarea>
 
-    <div class="mb-3">
+        </div>
 
-        <label>Hình ảnh</label>
+        <div class="mb-3">
 
-        <input
-            type="file"
-            name="image"
-            class="form-control"
-        >
+            <label class="form-label">
+                Giá
+            </label>
 
-        <div class="mt-2">
+            <input
+                type="number"
+                name="price"
+                class="form-control"
+                value="<?php echo h($product->price); ?>"
+            >
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Danh mục
+            </label>
+
+            <select
+                name="category_id"
+                class="form-control"
+            >
+
+                <?php foreach ($categories as $category): ?>
+
+                    <option
+                        value="<?php echo h($category->id); ?>"
+                        <?php echo ($category->id == $product->category_id) ? 'selected' : ''; ?>
+                    >
+
+                        <?php echo h($category->name); ?>
+
+                    </option>
+
+                <?php endforeach; ?>
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Hình ảnh
+            </label>
+
+            <input
+                type="file"
+                name="image"
+                class="form-control"
+            >
 
             <?php if (!empty($product->image)): ?>
 
-                <img
-                    src="/project2/<?php echo htmlspecialchars($product->image); ?>"
-                    style="width:150px;"
-                >
+                <div class="mt-3">
+
+                    <p class="fw-bold">
+                        Ảnh hiện tại:
+                    </p>
+
+                    <img
+                        src="/<?php echo h($product->image); ?>"
+                        alt="Product Image"
+                        style="
+                            width:150px;
+                            height:150px;
+                            object-fit:cover;
+                            border-radius:10px;
+                            border:1px solid #ddd;
+                        "
+                    >
+
+                </div>
 
             <?php endif; ?>
 
         </div>
 
-    </div>
+        <button type="submit" class="btn btn-primary">
+            Lưu thay đổi
+        </button>
 
-    <button type="submit" class="btn btn-primary">
-        Lưu thay đổi
-    </button>
+        <a
+            href="/project2/Product/list"
+            class="btn btn-secondary"
+        >
+            Quay lại
+        </a>
 
-</form>
+    </form>
+
+</div>
 
 <?php include 'app/views/shares/footer.php'; ?>
