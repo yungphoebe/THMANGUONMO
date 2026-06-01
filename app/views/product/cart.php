@@ -69,7 +69,7 @@ function h($value)
                             <?php if (!empty($imagePath)): ?>
 
                                 <img
-                                    src="<?php echo h($imagePath); ?>"
+                                     src="<?php echo h($imagePath); ?>"
                                     width="100"
                                     style="height:80px; object-fit:cover;"
                                 >

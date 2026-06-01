@@ -12,44 +12,93 @@ $url = trim($url, '/');
 $url = filter_var($url, FILTER_SANITIZE_URL);
 $url = explode('/', $url);
 
-// Bỏ "THMANGUONMO" khỏi URL nếu có
+// Bỏ THMANGUONMO nếu có
 if (!empty($url[0]) && $url[0] === 'THMANGUONMO') {
     array_shift($url);
 }
 
-// Xác định controller
+// ================= API ROUTE =================
+if (!empty($url[0]) && $url[0] === 'api') {
+
+    $apiName = $url[1] ?? 'product';
+    $controllerName = ucfirst($apiName) . 'ApiController';
+
+    $controllerFile = 'app/controllers/' . $controllerName . '.php';
+
+    if (!file_exists($controllerFile)) {
+        http_response_code(404);
+        echo json_encode(['message' => 'API Controller not found']);
+        exit;
+    }
+
+    require_once $controllerFile;
+
+    $controller = new $controllerName();
+
+    $method = $_SERVER['REQUEST_METHOD'];
+    $id = $url[2] ?? null;
+
+    switch ($method) {
+        case 'GET':
+            $action = $id ? 'show' : 'index';
+            break;
+
+        case 'POST':
+            $action = 'store';
+            break;
+
+        case 'PUT':
+            $action = $id ? 'update' : '';
+            break;
+
+        case 'DELETE':
+            $action = $id ? 'destroy' : '';
+            break;
+
+        default:
+            http_response_code(405);
+            echo json_encode(['message' => 'Method Not Allowed']);
+            exit;
+    }
+
+    if (empty($action) || !method_exists($controller, $action)) {
+        http_response_code(404);
+        echo json_encode(['message' => 'API Action not found']);
+        exit;
+    }
+
+    if ($id) {
+        call_user_func_array([$controller, $action], [$id]);
+    } else {
+        call_user_func_array([$controller, $action], []);
+    }
+
+    exit;
+}
+
+
 $controllerName = !empty($url[0])
     ? ucfirst($url[0]) . 'Controller'
     : 'ProductController';
 
-// Xác định action
 $action = !empty($url[1])
     ? $url[1]
     : 'list';
 
-// Lấy tham số còn lại
 $params = array_slice($url, 2);
 
-// Đường dẫn controller
 $controllerFile = 'app/controllers/' . $controllerName . '.php';
 
-// Kiểm tra controller tồn tại
 if (!file_exists($controllerFile)) {
     die('Controller not found: ' . $controllerName);
 }
 
-// Include controller
 require_once $controllerFile;
 
-// Tạo controller
 $controller = new $controllerName();
 
-// Kiểm tra action tồn tại
 if (!method_exists($controller, $action)) {
     die('Action not found: ' . $action);
 }
 
-// Gọi action
 call_user_func_array([$controller, $action], $params);
-
-?>
