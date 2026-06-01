@@ -4,7 +4,7 @@
 
     <h1 class="fw-bold text-primary mb-4">Thanh toán</h1>
 
-    <form action="/project2/Product/processCheckout" method="POST">
+    <form action="/THMANGUONMO/Product/processCheckout" method="POST">
 
         <div class="mb-3">
             <label class="form-label">Họ tên</label>
@@ -25,7 +25,7 @@
             Xác nhận đặt hàng
         </button>
 
-        <a href="/project2/Product/cart" class="btn btn-secondary">
+        <a href="/THMANGUONMO/Product/cart" class="btn btn-secondary">
             Quay lại giỏ hàng
         </a>
 

@@ -10,29 +10,19 @@ function h($value)
 <div class="container mt-5">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
-
         <h1 class="fw-bold text-primary">
             Danh sách sản phẩm
         </h1>
 
-
-        <a href="/THMANGUONMO/Product/add" class="btn btn-success">
-            + Thêm sản phẩm mới
-        </a>
-=======
         <div>
-
-            <a href="/project2/Category/add" class="btn btn-primary">
+            <a href="/THMANGUONMO/Category/add" class="btn btn-primary">
                 + Thêm danh mục
             </a>
 
-            <a href="/project2/Product/add" class="btn btn-success">
+            <a href="/THMANGUONMO/Product/add" class="btn btn-success">
                 + Thêm sản phẩm mới
             </a>
-
         </div>
-
-
     </div>
 
     <div class="row">
@@ -42,13 +32,9 @@ function h($value)
             <?php foreach ($products as $product): ?>
 
                 <?php
-
                     $id = $product->id ?? '';
-
                     $name = $product->name ?? '';
-
                     $description = $product->description ?? '';
-
                     $price = $product->price ?? 0;
 
                     $categoryName = !empty($product->category_name)
@@ -60,11 +46,9 @@ function h($value)
                     $imagePath = !empty($image)
                         ? '/' . ltrim($image, '/')
                         : '';
-
                 ?>
 
                 <div class="col-md-4 mb-4">
-
                     <div class="card shadow-sm h-100 border-0">
 
                         <?php if (!empty($imagePath)): ?>
@@ -88,16 +72,13 @@ function h($value)
                         <?php endif; ?>
 
                         <div class="card-body">
-
                             <h4 class="card-title fw-bold">
-
                                 <a
-                                    href="/project2/Product/show/<?php echo h($id); ?>"
+                                    href="/THMANGUONMO/Product/show/<?php echo h($id); ?>"
                                     class="text-decoration-none text-dark"
                                 >
                                     <?php echo h($name); ?>
                                 </a>
-
                             </h4>
 
                             <p class="text-muted">
@@ -109,26 +90,22 @@ function h($value)
                             </p>
 
                             <p>
-
                                 <span class="badge bg-primary">
                                     <?php echo h($categoryName); ?>
                                 </span>
-
                             </p>
-
                         </div>
 
                         <div class="card-footer bg-white border-0 d-flex gap-2 flex-wrap">
-
                             <a
-                                href="/project2/Product/edit/<?php echo h($id); ?>"
+                                href="/THMANGUONMO/Product/edit/<?php echo h($id); ?>"
                                 class="btn btn-warning"
                             >
                                 Sửa
                             </a>
 
                             <a
-                                href="/project2/Product/delete/<?php echo h($id); ?>"
+                                href="/THMANGUONMO/Product/delete/<?php echo h($id); ?>"
                                 class="btn btn-danger"
                                 onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?')"
                             >
@@ -136,51 +113,14 @@ function h($value)
                             </a>
 
                             <a
-                                href="/project2/Product/addToCart/<?php echo h($id); ?>"
+                                href="/THMANGUONMO/Product/addToCart/<?php echo h($id); ?>"
                                 class="btn btn-primary"
                             >
                                 Thêm vào giỏ hàng
                             </a>
-
-<<<<<<< HEAD
-                        <p class="fw-bold text-danger fs-5">
-
-                            <?php echo number_format($product->price, 0); ?> VND
-
-                        </p>
-
-                        <p>
-                            <span class="badge bg-primary">
-
-                                <?php echo htmlspecialchars($product->category_name); ?>
-
-                            </span>
-                        </p>
-
-                    </div>
-
-                    <div class="card-footer bg-white border-0">
-
-                        <a
-                            href="/THMANGUONMO/Product/edit/<?php echo $product->id; ?>"
-                            class="btn btn-warning"
-                        >
-                            Sửa
-                        </a>
-
-                        <a
-                            href="/THMANGUONMO/Product/delete/<?php echo $product->id; ?>"
-                            class="btn btn-danger"
-                            onclick="return confirm('Bạn có chắc muốn xóa?')"
-                        >
-                            Xóa
-                        </a>
-=======
                         </div>
->>>>>>> origin/bai2
 
                     </div>
-
                 </div>
 
             <?php endforeach; ?>
@@ -188,17 +128,14 @@ function h($value)
         <?php else: ?>
 
             <div class="col-12">
-
                 <div class="alert alert-warning">
                     Chưa có sản phẩm nào.
                 </div>
-
             </div>
 
         <?php endif; ?>
 
     </div>
-
 </div>
 
 <?php include 'app/views/shares/footer.php'; ?>

@@ -10,6 +10,28 @@ class ProductModel
         $this->conn = $db;
     }
 
+    private function normalizeImagePath($image)
+    {
+        $image = trim((string)($image ?? ''));
+
+        if ($image === '') {
+            return '';
+        }
+
+        $image = str_replace('\\', '/', $image);
+        $image = ltrim($image, '/');
+
+        if (strpos($image, 'THMANGUONMO/') === 0) {
+            $image = substr($image, strlen('THMANGUONMO/'));
+        }
+
+        if (strpos($image, 'uploads/') !== 0) {
+            $image = 'uploads/' . basename($image);
+        }
+
+        return $image;
+    }
+
     public function getProducts()
     {
         $query = "
@@ -36,25 +58,18 @@ class ProductModel
             SELECT * 
             FROM " . $this->table_name . "
             WHERE id = :id
+            LIMIT 1
         ";
 
         $stmt = $this->conn->prepare($query);
-
         $stmt->bindParam(':id', $id);
-
         $stmt->execute();
 
         return $stmt->fetch(PDO::FETCH_OBJ);
     }
 
-    public function addProduct(
-        $name,
-        $description,
-        $price,
-        $category_id,
-        $image
-    ) {
-
+    public function addProduct($name, $description, $price, $category_id, $image)
+    {
         $errors = [];
 
         if (empty($name)) {
@@ -73,23 +88,13 @@ class ProductModel
             return $errors;
         }
 
+        $image = $this->normalizeImagePath($image);
+
         $query = "
             INSERT INTO " . $this->table_name . "
-            (
-                name,
-                description,
-                price,
-                category_id,
-                image
-            )
+            (name, description, price, category_id, image)
             VALUES
-            (
-                :name,
-                :description,
-                :price,
-                :category_id,
-                :image
-            )
+            (:name, :description, :price, :category_id, :image)
         ";
 
         $stmt = $this->conn->prepare($query);
@@ -103,14 +108,9 @@ class ProductModel
         return $stmt->execute();
     }
 
-    public function updateProduct(
-        $id,
-        $name,
-        $description,
-        $price,
-        $category_id,
-        $image
-    ) {
+    public function updateProduct($id, $name, $description, $price, $category_id, $image)
+    {
+        $image = $this->normalizeImagePath($image);
 
         $query = "
             UPDATE " . $this->table_name . "
@@ -136,17 +136,30 @@ class ProductModel
     }
 
     public function deleteProduct($id)
-    {
+{
+    try {
+        $query = "
+            DELETE FROM order_details
+            WHERE product_id = :id
+        ";
+
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':id', $id);
+        $stmt->execute();
+
         $query = "
             DELETE FROM " . $this->table_name . "
             WHERE id = :id
         ";
 
         $stmt = $this->conn->prepare($query);
-
         $stmt->bindParam(':id', $id);
 
         return $stmt->execute();
+
+    } catch (PDOException $e) {
+        return false;
     }
+}
 }
 ?>

@@ -19,7 +19,7 @@ function h($value)
             Giỏ hàng đang trống.
         </div>
 
-        <a href="/project2/Product/list" class="btn btn-primary">
+        <a href="/THMANGUONMO/Product/list" class="btn btn-primary">
             Quay lại mua hàng
         </a>
 
@@ -115,11 +115,11 @@ function h($value)
 
         <div class="text-end mt-3">
 
-            <a href="/project2/Product/list" class="btn btn-secondary">
+            <a href="/THMANGUONMO/Product/list" class="btn btn-secondary">
                 Tiếp tục mua hàng
             </a>
 
-            <a href="/project2/Product/checkout" class="btn btn-success">
+            <a href="/THMANGUONMO/Product/checkout" class="btn btn-success">
                 Thanh toán
             </a>
 

@@ -3,6 +3,7 @@
 require_once 'app/configs/database.php';
 require_once 'app/models/ProductModel.php';
 require_once 'app/models/CategoryModel.php';
+require_once 'app/helpers/SessionHelper.php';
 
 class ProductController
 {
@@ -44,6 +45,7 @@ class ProductController
     public function add()
     {
         $this->requireLogin();
+
         $categories = (new CategoryModel($this->db))->getCategories();
         $errors = [];
 
@@ -53,6 +55,7 @@ class ProductController
     public function save()
     {
         $this->requireLogin();
+
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             $name = $_POST['name'] ?? '';
@@ -62,31 +65,34 @@ class ProductController
 
             $image = "";
 
-            if (isset($_FILES['image']) && $_FILES['image']['error'] == 0) {
-                $image = $this->uploadImage($_FILES['image']);
-            }
+            try {
+                if (isset($_FILES['image']) && $_FILES['image']['error'] == 0) {
+                    $image = $this->uploadImage($_FILES['image']);
+                }
 
-            $result = $this->productModel->addProduct(
-                $name,
-                $description,
-                $price,
-                $category_id,
-                $image
-            );
+                $result = $this->productModel->addProduct(
+                    $name,
+                    $description,
+                    $price,
+                    $category_id,
+                    $image
+                );
 
-            if (is_array($result)) {
-                $errors = $result;
-                $categories = (new CategoryModel($this->db))->getCategories();
-
-                include 'app/views/product/add.php';
-            } else {
-<<<<<<< HEAD
+                if (is_array($result)) {
+                    $errors = $result;
+                    $categories = (new CategoryModel($this->db))->getCategories();
+                    include 'app/views/product/add.php';
+                    return;
+                }
 
                 header('Location: /THMANGUONMO/Product/list');
-=======
-                header('Location: /project2/Product/list');
->>>>>>> origin/bai2
                 exit;
+
+            } catch (Exception $e) {
+                $errors[] = $e->getMessage();
+                $categories = (new CategoryModel($this->db))->getCategories();
+                include 'app/views/product/add.php';
+                return;
             }
         }
     }
@@ -94,6 +100,7 @@ class ProductController
     public function edit($id)
     {
         $this->requireLogin();
+
         $product = $this->productModel->getProductById($id);
         $categories = (new CategoryModel($this->db))->getCategories();
         $errors = [];
@@ -108,6 +115,7 @@ class ProductController
     public function update()
     {
         $this->requireLogin();
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $id = $_POST['id'];
@@ -116,31 +124,36 @@ class ProductController
             $price = $_POST['price'];
             $category_id = $_POST['category_id'];
 
-            if (isset($_FILES['image']) && $_FILES['image']['error'] == 0) {
-                $image = $this->uploadImage($_FILES['image']);
-            } else {
-                $image = $_POST['existing_image'];
-            }
+            try {
+                if (isset($_FILES['image']) && $_FILES['image']['error'] == 0) {
+                    $image = $this->uploadImage($_FILES['image']);
+                } else {
+                    $image = $_POST['existing_image'];
+                }
 
-            $edit = $this->productModel->updateProduct(
-                $id,
-                $name,
-                $description,
-                $price,
-                $category_id,
-                $image
-            );
+                $edit = $this->productModel->updateProduct(
+                    $id,
+                    $name,
+                    $description,
+                    $price,
+                    $category_id,
+                    $image
+                );
 
-            if ($edit) {
-<<<<<<< HEAD
+                if ($edit) {
+                    header('Location: /THMANGUONMO/Product/list');
+                    exit;
+                }
 
-                header('Location: /THMANGUONMO/Product/list');
-=======
-                header('Location: /project2/Product/list');
->>>>>>> origin/bai2
-                exit;
-            } else {
                 echo "Đã xảy ra lỗi khi lưu sản phẩm.";
+
+            } catch (Exception $e) {
+                $errors[] = $e->getMessage();
+                $product = $this->productModel->getProductById($id);
+                $categories = (new CategoryModel($this->db))->getCategories();
+
+                include 'app/views/product/edit.php';
+                return;
             }
         }
     }
@@ -148,18 +161,17 @@ class ProductController
     public function delete($id)
     {
         $this->requireLogin();
-        if ($this->productModel->deleteProduct($id)) {
 
+        if ($this->productModel->deleteProduct($id)) {
             header('Location: /THMANGUONMO/Product/list');
             exit;
-        } else {
-            echo "Đã xảy ra lỗi khi xóa sản phẩm.";
         }
+
+        echo "Đã xảy ra lỗi khi xóa sản phẩm.";
     }
 
     private function uploadImage($file)
     {
-        $this->requireLogin();
         $uploadDir = "uploads/";
 
         if (!is_dir($uploadDir)) {
@@ -177,8 +189,10 @@ class ProductController
             throw new Exception("Hình ảnh có kích thước quá lớn.");
         }
 
-        if (!in_array($imageFileType, ["jpg", "jpeg", "png", "gif"])) {
-            throw new Exception("Chỉ cho phép JPG, JPEG, PNG và GIF.");
+        $allowedTypes = ["jpg", "jpeg", "png", "gif", "webp", "jfif"];
+
+        if (!in_array($imageFileType, $allowedTypes)) {
+            throw new Exception("Chỉ cho phép JPG, JPEG, PNG, GIF, WEBP và JFIF.");
         }
 
         $safeName = preg_replace(
@@ -221,7 +235,7 @@ class ProductController
             ];
         }
 
-        header('Location: /project2/Product/cart');
+        header('Location: /THMANGUONMO/Product/cart');
         exit;
     }
 
@@ -281,7 +295,7 @@ class ProductController
 
                 $this->db->commit();
 
-                header('Location: /project2/Product/orderConfirmation');
+                header('Location: /THMANGUONMO/Product/orderConfirmation');
                 exit;
 
             } catch (Exception $e) {
@@ -295,13 +309,12 @@ class ProductController
     {
         include 'app/views/product/orderConfirmation.php';
     }
+
     private function requireLogin()
-{
-    if (!SessionHelper::isLoggedIn()) {
-        header('Location: /THMANGUONMO/account/login');
-        exit;
+    {
+        if (!SessionHelper::isLoggedIn()) {
+            header('Location: /THMANGUONMO/account/login');
+            exit;
+        }
     }
 }
-}
-
-?>

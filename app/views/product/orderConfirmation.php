@@ -6,7 +6,7 @@
 
     <p>Cảm ơn bạn đã đặt hàng. Đơn hàng của bạn đã được xử lý thành công.</p>
 
-    <a href="/project2/Product/list" class="btn btn-primary mt-2">
+    <a href="/THMANGUONMO/Product/list" class="btn btn-primary mt-2">
         Tiếp tục mua sắm
     </a>
 

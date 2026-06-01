@@ -158,7 +158,9 @@ class AccountController
     public function logout()
     {
         unset($_SESSION['username']);
-
+        unset($_SESSION['role']);
+        unset($_SESSION['cart']);
+    
         header('Location: /THMANGUONMO/product/list');
         exit;
     }
