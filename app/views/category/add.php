@@ -8,7 +8,7 @@
     </div>
 <?php endif; ?>
 
-<form method="POST" action="/THMANGUONMO/Category/save">
+<form method="POST" action="/project2/Category/save">
     <div class="form-group mb-3">
         <label for="name">Tên danh mục:</label>
         <input 
@@ -34,7 +34,7 @@
         Thêm danh mục
     </button>
 
-    <a href="/THMANGUONMO/Product/add" class="btn btn-secondary">
+    <a href="/project2/Product/add" class="btn btn-secondary">
         Quay lại thêm sản phẩm
     </a>
 </form>
