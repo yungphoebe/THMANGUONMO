@@ -36,7 +36,7 @@ class CategoryController
             $stmt->bindParam(':description', $description);
 
             if ($stmt->execute()) {
-                header('Location: /project2/Product/add');
+                header('Location: /THMANGUONMO/Product/add');
                 exit;
             }
 

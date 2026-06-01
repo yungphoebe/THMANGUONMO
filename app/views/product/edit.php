@@ -4,7 +4,7 @@
 
 <form
     method="POST"
-    action="/project2/Product/update"
+    action="/THMANGUONMO/Product/update"
     enctype="multipart/form-data"
 >
 
@@ -95,7 +95,7 @@
             <?php if (!empty($product->image)): ?>
 
                 <img
-                    src="/project2/<?php echo htmlspecialchars($product->image); ?>"
+                    src="/THMANGUONMO/<?php echo htmlspecialchars($product->image); ?>"
                     style="width:150px;"
                 >
 

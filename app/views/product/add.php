@@ -4,7 +4,7 @@
 
 <form
     method="POST"
-    action="/project2/Product/save"
+    action="/THMANGUONMO/Product/save"
     enctype="multipart/form-data"
 >
 

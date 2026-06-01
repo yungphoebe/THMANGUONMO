@@ -43,6 +43,7 @@ class ProductController
 
     public function add()
     {
+        $this->requireLogin();
         $categories = (new CategoryModel($this->db))->getCategories();
 
         $errors = [];
@@ -52,6 +53,7 @@ class ProductController
 
     public function save()
     {
+        $this->requireLogin();
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             $name = $_POST['name'] ?? '';
@@ -87,7 +89,7 @@ class ProductController
 
             } else {
 
-                header('Location: /project2/Product/list');
+                header('Location: /THMANGUONMO/Product/list');
                 exit;
             }
         }
@@ -95,6 +97,7 @@ class ProductController
 
     public function edit($id)
     {
+        $this->requireLogin();
         $product = $this->productModel->getProductById($id);
 
         $categories = (new CategoryModel($this->db))->getCategories();
@@ -113,6 +116,7 @@ class ProductController
 
     public function update()
     {
+        $this->requireLogin();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $id = $_POST['id'];
@@ -144,7 +148,7 @@ class ProductController
 
             if ($edit) {
 
-                header('Location: /project2/Product/list');
+                header('Location: /THMANGUONMO/Product/list');
                 exit;
 
             } else {
@@ -156,9 +160,10 @@ class ProductController
 
     public function delete($id)
     {
+        $this->requireLogin();
         if ($this->productModel->deleteProduct($id)) {
 
-            header('Location: /project2/Product/list');
+            header('Location: /THMANGUONMO/Product/list');
             exit;
 
         } else {
@@ -169,6 +174,7 @@ class ProductController
 
     private function uploadImage($file)
     {
+        $this->requireLogin();
         $uploadDir = "uploads/";
 
         if (!is_dir($uploadDir)) {
@@ -193,5 +199,12 @@ class ProductController
 
         return "";
     }
+    private function requireLogin()
+{
+    if (!SessionHelper::isLoggedIn()) {
+        header('Location: /THMANGUONMO/account/login');
+        exit;
+    }
+}
 }
 ?>

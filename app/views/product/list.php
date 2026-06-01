@@ -8,7 +8,7 @@
             Danh sách sản phẩm
         </h1>
 
-        <a href="/project2/Product/add" class="btn btn-success">
+        <a href="/THMANGUONMO/Product/add" class="btn btn-success">
             + Thêm sản phẩm mới
         </a>
 
@@ -77,14 +77,14 @@
                     <div class="card-footer bg-white border-0">
 
                         <a
-                            href="/project2/Product/edit/<?php echo $product->id; ?>"
+                            href="/THMANGUONMO/Product/edit/<?php echo $product->id; ?>"
                             class="btn btn-warning"
                         >
                             Sửa
                         </a>
 
                         <a
-                            href="/project2/Product/delete/<?php echo $product->id; ?>"
+                            href="/THMANGUONMO/Product/delete/<?php echo $product->id; ?>"
                             class="btn btn-danger"
                             onclick="return confirm('Bạn có chắc muốn xóa?')"
                         >
